@@ -6,11 +6,11 @@ namespace IsamsBatchApiClient.Services
 {
     public class RequestSeserialiser
     {
-        private readonly XmlSerializer _serialiser;
+        private readonly XmlSerializer serialiser;
 
         private RequestSeserialiser(XmlSerializer serialiser)
         {
-            _serialiser = serialiser;
+            this.serialiser = serialiser;
         }
 
         public static RequestSeserialiser CreateSerialiser()
@@ -21,7 +21,7 @@ namespace IsamsBatchApiClient.Services
 
         public void SerialiseToStream(Stream stream, Filters filters)
         {
-            _serialiser.Serialize(stream, filters);
+            this.serialiser.Serialize(stream, filters);
             stream.Position = 0;
 #if DEBUG
             StreamReader sr = new (stream);

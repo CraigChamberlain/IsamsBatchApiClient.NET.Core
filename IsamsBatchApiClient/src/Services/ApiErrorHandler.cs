@@ -12,11 +12,11 @@ namespace IsamsBatchApiClient.Services
         public static async Task<Exception> ErrorFromStream(Stream stream)
         {
             stream.Position = 0;
-            XmlReaderSettings settings = new ()
+            XmlReaderSettings settings = new()
             {
                 Async = true,
             };
-            Dictionary<string, string> errors = new ();
+            Dictionary<string, string> errors = new();
 
             // required to stop exception due to incorrect encoding in document type meta.
             var sr = new StreamReader(stream);
@@ -51,6 +51,7 @@ namespace IsamsBatchApiClient.Services
             {
                 return new RecoverableException(errors["Title"], errors["Description"]);
             }
+
             if (errors["Title"] == "Unknown Error")
             {
                 return new Exception($"Unknown API originated error :{System.Environment.NewLine}{errors["Description"]}");

@@ -9,12 +9,12 @@ namespace IsamsBatchApiClient.Collections
     public class HRManager
     {
         /// <summary>
-        /// A collection of current staff which are managed through the HR Manager module [iSAMS_HRMANAGER].
+        /// Gets or sets a collection of current staff which are managed through the HR Manager module [iSAMS_HRMANAGER].
         /// </summary>
         [XmlArrayItem(
             ElementName = "StaffMember",
             IsNullable = true,
             Type = typeof(Model.HRManager.StaffMember))]
-        public List<Model.HRManager.StaffMember> CurrentStaff { get; set; }
+        public List<Model.HRManager.StaffMember>? CurrentStaff { get; set; }
     }
 }

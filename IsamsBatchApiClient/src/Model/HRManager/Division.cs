@@ -6,8 +6,8 @@ namespace IsamsBatchApiClient.Model.HRManager
     public class Division : Entity
     {
         /// <summary>
-        /// The name of this school division.
+        /// Gets or sets the name of this school division.
         /// </summary>
-        public string Name { get; set; }
+        public required string Name { get; set; }
     }
 }

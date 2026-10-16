@@ -1,20 +1,15 @@
-using System;
-#if DEBUG
-using System.Reflection;
-#endif
 using System.IO;
-using System.Xml;
 using System.Xml.Serialization;
 
 namespace IsamsBatchApiClient.Services
 {
     public class Deserialiser
     {
-        private readonly XmlSerializer _serialiser;
+        private readonly XmlSerializer serialiser;
 
         private Deserialiser(XmlSerializer serialiser)
         {
-            _serialiser = serialiser;
+            this.serialiser = serialiser;
         }
 
         public static Deserialiser CreateDeserialiser()
@@ -31,9 +26,9 @@ namespace IsamsBatchApiClient.Services
             return new Deserialiser(serializer);
         }
 
-        public Collections.Isams DeserialiseStream(Stream stream)
+        public Collections.Isams? DeserialiseStream(Stream stream)
         {
-            return (Collections.Isams)_serialiser.Deserialize(stream);
+            return (Collections.Isams?)this.serialiser.Deserialize(stream);
         }
     }
 }

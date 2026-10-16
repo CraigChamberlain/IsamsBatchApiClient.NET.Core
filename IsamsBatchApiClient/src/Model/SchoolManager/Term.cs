@@ -8,23 +8,23 @@ namespace IsamsBatchApiClient.Model.SchoolManager
     public class Term : AuthoredEntityIdOnly
     {
         /// <summary>
-        /// The year of this school term.
+        /// Gets or sets the year of this school term.
         /// </summary>
-        public int SchoolYear { get; set; }
+        public required int SchoolYear { get; set; }
 
         /// <summary>
-        /// The name of this school term.
+        /// Gets or sets the name of this school term.
         /// </summary>
-        public string Name { get; set; }
+        public required string Name { get; set; }
 
         /// <summary>
-        /// The start date of this school term.
+        /// Gets or sets the start date of this school term.
         /// </summary>
-        public DateTime StartDate { get; set; }
+        public required DateTime StartDate { get; set; }
 
         /// <summary>
-        /// The end date of this school term.
+        /// Gets or sets the end date of this school term.
         /// </summary>
-        public DateTime FinishDate { get; set; }
+        public required DateTime FinishDate { get; set; }
     }
 }

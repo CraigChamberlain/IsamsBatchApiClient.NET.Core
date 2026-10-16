@@ -8,31 +8,28 @@ namespace IsamsBatchApiClient.Model.PupilManager
     public abstract class PupilManagerInitialisedPupil : PupilManagerPupil
     {
         /// <summary>
-        /// The email address of this student.
+        /// Gets or sets the email address of this student.
         /// </summary>
-        public string EmailAddress { get; set; }
+        public required string EmailAddress { get; set; }
 
         /// <summary>
-        /// The reason for leaving.
+        /// Gets or sets the reason for leaving.
         /// </summary>
-        public string LeavingReason { get; set; }
+        public required string LeavingReason { get; set; }
 
         /// <summary>
-        /// The date this student left school.
+        /// Gets or sets the date this student left school.
         /// </summary>
         public DateTime LeavingDate { get; set; }
 
         /// <summary>
-        /// The auto-generated Id of the future school.
+        /// Gets or sets the auto-generated Id of the future school.
         /// </summary>
         public int FutureSchoolId { get; set; }
 
         /// <summary>
-        /// The future school type.
+        /// Gets or sets the future school type.
         /// </summary>
-        public string FutureSchoolType { get; set; }
-
-        
-
+        public required string FutureSchoolType { get; set; }
     }
 }

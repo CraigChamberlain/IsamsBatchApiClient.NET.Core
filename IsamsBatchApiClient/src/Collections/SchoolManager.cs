@@ -8,42 +8,42 @@ namespace IsamsBatchApiClient.Collections
     public class SchoolManager
     {
         /// <summary>
-        /// A collection of academic houses which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
+        /// Gets or sets a collection of academic houses which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
         /// </summary>
-        public Model.SchoolManager.House[] AcademicHouses { get; set; }
+        public Model.SchoolManager.House[]? AcademicHouses { get; set; }
 
         /// <summary>
-        /// A collection of year groups which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
+        /// Gets or sets a collection of year groups which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
         /// </summary>
-        public Model.SchoolManager.Year[] Years { get; set; }
+        public Model.SchoolManager.Year[]? Years { get; set; }
 
         /// <summary>
-        /// A collection of boarding houses which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
+        /// Gets or sets a collection of boarding houses which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
         /// </summary>
-        public Model.SchoolManager.House[] BoardingHouses { get; set; }
+        public Model.SchoolManager.House[]? BoardingHouses { get; set; }
 
         /// <summary>
-        /// A collection of pastoral tutors which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
+        /// Gets or sets a collection of pastoral tutors which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
         /// </summary>
         [XmlArrayItem(
                 ElementName = "StaffMember",
                 IsNullable = true,
                 Type = typeof(Model.SchoolManager.StaffMemberId))]
-        public Model.SchoolManager.StaffMemberId[] PastoralTutors { get; set; }
+        public Model.SchoolManager.StaffMemberId[]? PastoralTutors { get; set; }
 
         /// <summary>
-        /// A collection of school divisions which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
+        /// Gets or sets a collection of school divisions which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
         /// </summary>
-        public Model.SchoolManager.SchoolDivision[] SchoolDivisions { get; set; }
+        public Model.SchoolManager.SchoolDivision[]? SchoolDivisions { get; set; }
 
         /// <summary>
-        /// A collection of school forms which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
+        /// Gets or sets a collection of school forms which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
         /// </summary>
-        public Model.SchoolManager.Form[] Forms { get; set; }
+        public Model.SchoolManager.Form[]? Forms { get; set; }
 
         /// <summary>
-        /// A collection of school terms which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
+        /// Gets or sets a collection of school terms which are managed through the School Manager module [iSAMS_SCHOOLMANAGEMENT].
         /// </summary>
-        public Model.SchoolManager.Term[] Terms { get; set; }
+        public Model.SchoolManager.Term[]? Terms { get; set; }
     }
 }

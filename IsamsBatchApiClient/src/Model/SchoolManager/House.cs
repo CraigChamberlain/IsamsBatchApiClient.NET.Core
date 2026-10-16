@@ -8,145 +8,147 @@ namespace IsamsBatchApiClient.Model.SchoolManager
     public class House : Entity
     {
         /// <summary>
-        /// The auto-generated Id of the house master.
+        /// Gets or sets the auto-generated Id of the house master.
         /// </summary>
         [XmlAttribute]
-        public int HouseMasterId { get; set; }
+        public required int HouseMasterId { get; set; }
 
         /// <summary>
-        /// The auto-generated Id of the assistant house master.
+        /// Gets or sets the auto-generated Id of the assistant house master.
         /// </summary>
         [XmlAttribute]
-        public int AssistantHouseMasterId { get; set; }
+        public required int AssistantHouseMasterId { get; set; }
 
         /// <summary>
-        /// The user code of the house master.
+        /// Gets or sets the user code of the house master.
         /// </summary>
-        public string HouseMaster { get; set; }
+        public required string HouseMaster { get; set; }
 
         /// <summary>
-        /// The user code of the assistant house master.
+        /// Gets or sets the user code of the assistant house master.
         /// </summary>
-        public string AssistantHouseMaster { get; set; }
+        public required string AssistantHouseMaster { get; set; }
 
         /// <summary>
-        /// The name of this house.
+        /// Gets or sets the name of this house.
         /// </summary>
-        public string Name { get; set; }
+        public required string Name { get; set; }
 
         /// <summary>
-        /// A short code for this house.
+        /// Gets or sets a short code for this house.
         /// </summary>
-        public string Code { get; set; }
+        public required string Code { get; set; }
 
         /// <summary>
-        /// The type of this house.
+        /// Gets or sets the type of this house.
         /// </summary>
-        public string Type { get; set; }
+        public required string Type { get; set; }
 
         /// <summary>
-        /// The genders for this house.
+        /// Gets or sets the genders for this house.
         /// </summary>
-        public string Sex { get; set; }
+        public required string Sex { get; set; }
 
         /// <summary>
-        /// The first line of the address.
+        /// Gets or sets the first line of the address.
         /// </summary>
-        public string Address1 { get; set; }
+        public required string Address1 { get; set; }
 
         /// <summary>
-        /// The second line of the address.
+        /// Gets or sets the second line of the address.
         /// </summary>
-        public string Address2 { get; set; }
+        public required string Address2 { get; set; }
 
         /// <summary>
-        /// The third line of the address.
+        /// Gets or sets the third line of the address.
         /// </summary>
-        public string Address3 { get; set; }
+        public required string Address3 { get; set; }
 
         /// <summary>
-        /// The town where this house is located.
+        /// Gets or sets the town where this house is located.
         /// </summary>
-        public string Town { get; set; }
+        public required string Town { get; set; }
 
         /// <summary>
-        /// The county where this house is located.
+        /// Gets or sets the county where this house is located.
         /// </summary>
-        public string County { get; set; }
+        public required string County { get; set; }
 
         /// <summary>
-        /// The country where this house is located.
+        /// Gets or sets the country where this house is located.
         /// </summary>
-        public string Country { get; set; }
+        public required string Country { get; set; }
 
         /// <summary>
-        /// The postcode of this house.
+        /// Gets or sets the postcode of this house.
         /// </summary>
-        public string Postcode { get; set; }
+        public required string Postcode { get; set; }
 
         /// <summary>
-        /// The telephone number for this house.
+        /// Gets or sets the telephone number for this house.
         /// </summary>
-        public string Telephone { get; set; }
+        public required string Telephone { get; set; }
 
         /// <summary>
-        /// The fax number for this house.
+        /// Gets or sets the fax number for this house.
         /// </summary>
-        public string Fax { get; set; }
+        public required string Fax { get; set; }
 
         /// <summary>
-        /// The primary email address for this house.
+        /// Gets or sets the primary email address for this house.
         /// </summary>
-        public string PrimaryEmail { get; set; }
+        public required string PrimaryEmail { get; set; }
 
         /// <summary>
-        /// The secondary email address for this house.
+        /// Gets or sets the secondary email address for this house.
         /// </summary>
-        public string SecondaryEmail { get; set; }
+        public required string SecondaryEmail { get; set; }
 
         /// <summary>
-        /// The website for this house.
+        /// Gets or sets the website for this house.
         /// </summary>
-        public string Website { get; set; }
+        public required string Website { get; set; }
 
         /// <summary>
-        /// House Tutor 1.
+        /// Gets or sets House Tutor 1.
         /// </summary>
-        public string Tutor1 { get; set; }
+        public required string Tutor1 { get; set; }
+
+        // TODO are these even used?
 
         /// <summary>
-        /// House Tutor 2.
+        /// Gets or sets House Tutor 2.
         /// </summary>
-        public string Tutor2 { get; set; }
+        public required string Tutor2 { get; set; }
 
         /// <summary>
-        /// House Tutor 3.
+        /// Gets or sets House Tutor 3.
         /// </summary>
-        public string Tutor3 { get; set; }
+        public required string Tutor3 { get; set; }
 
         /// <summary>
-        /// House Tutor 4.
+        /// Gets or sets House Tutor 4.
         /// </summary>
-        public string Tutor4 { get; set; }
+        public required string Tutor4 { get; set; }
 
         /// <summary>
-        /// House Tutor 5.
+        /// Gets or sets House Tutor 5.
         /// </summary>
-        public string Tutor5 { get; set; }
+        public required string Tutor5 { get; set; }
 
         /// <summary>
-        /// House Tutor 6.
+        /// Gets or sets House Tutor 6.
         /// </summary>
-        public string Tutor6 { get; set; }
+        public required string Tutor6 { get; set; }
 
         /// <summary>
-        /// House Tutor 7.
+        /// Gets or sets House Tutor 7.
         /// </summary>
-        public string Tutor7 { get; set; }
+        public required string Tutor7 { get; set; }
 
         /// <summary>
-        /// House Tutor 8.
+        /// Gets or sets House Tutor 8.
         /// </summary>
-        public string Tutor8 { get; set; }
+        public required string Tutor8 { get; set; }
     }
 }

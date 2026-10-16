@@ -20,7 +20,7 @@
   <ItemGroup>
     <PackageReference Include="Duende.IdentityModel" Version="8.1.0" />
     <PackageReference Include="Polly" Version="8.8.0" />
-    <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
+    <PackageReference Include="StyleCop.Analyzers" Version="1.3.82-beta">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>

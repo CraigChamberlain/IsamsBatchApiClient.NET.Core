@@ -8,36 +8,34 @@ namespace IsamsBatchApiClient.Collections
     public class PupilManager
     {
         /// <summary>
-        /// A collection of current students which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
+        /// Gets or sets a collection of current students which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
         /// </summary>
         [XmlArrayItem(
                 ElementName = "Pupil",
                 IsNullable = true,
                 Type = typeof(Model.PupilManager.PupilManagerCurrentPupil))]
-        public Model.PupilManager.PupilManagerCurrentPupil[] CurrentPupils { get; set; }
-
+        public Model.PupilManager.PupilManagerCurrentPupil[]? CurrentPupils { get; set; }
 
         /// <summary>
-        /// A collection of applicants or new students which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
+        /// Gets or sets a collection of applicants or new students which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
         /// </summary>
         [XmlArrayItem(
                 ElementName = "Pupil",
                 IsNullable = true,
                 Type = typeof(Model.PupilManager.PupilManagerApplicant))]
-        public Model.PupilManager.PupilManagerApplicant[] Applicants { get; set; }
-
+        public Model.PupilManager.PupilManagerApplicant[]? Applicants { get; set; }
 
         /// <summary>
-        /// A collection of former students or alumni which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
+        /// Gets or sets a collection of former students or alumni which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
         /// </summary>
         [XmlArrayItem(
                 ElementName = "Pupil",
                 IsNullable = true,
                 Type = typeof(Model.PupilManager.PupilManagerAlumni))]
-        public Model.PupilManager.PupilManagerAlumni[] Alumni { get; set; }
+        public Model.PupilManager.PupilManagerAlumni[]? Alumni { get; set; }
 
         /// <summary>
-        /// A collection of students' siblings which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
+        /// Gets or sets a collection of students' siblings which are managed through the Student Manager module [iSAMS_STUDENTMANAGEMENT].
         /// </summary>
         // TODO problem, passports on the same namespace!!
         [XmlArrayItem(
@@ -45,7 +43,6 @@ namespace IsamsBatchApiClient.Collections
                 IsNullable = true,
                 Type = typeof(Model.PupilManager.SiblingsPupil))]
         [XmlArray(ElementName = "Pupils")]
-        public Model.PupilManager.SiblingsPupil[] Siblings { get; set; }
-
+        public Model.PupilManager.SiblingsPupil[]? Siblings { get; set; }
     }
 }

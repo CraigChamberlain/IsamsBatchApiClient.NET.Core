@@ -14,13 +14,13 @@ namespace IsamsBatchApiClient.Services
     /// </summary>
     public class OAuthHttpServices : HttpServices, IAsyncDisposable
     {
-        private readonly string _clientId;
-        private readonly string _clientSecret;
-        private string _accessToken;
-        private string _methodUrl;
-        private DateTime _tokenExpiry;
+        private readonly string clientId;
+        private readonly string clientSecret;
 
-        private readonly TimeSpan _gracePeriod = new TimeSpan(50000000);
+        private readonly TimeSpan gracePeriod = new TimeSpan(50000000);
+        private string? accessToken;
+        private string methodUrl;
+        private DateTime tokenExpiry;
 
         private OAuthHttpServices(
             HttpClient client,
@@ -32,28 +32,32 @@ namespace IsamsBatchApiClient.Services
             RequestSeserialiser requestSeserialiser)
         : base(client, apiRoot, retryPolicy, deserialiser, requestSeserialiser)
         {
-            _clientId = clientID;
-            _clientSecret = clientSecret;
-            _methodUrl = base.ComposeUrl(clientID);
+            this.clientId = clientID;
+            this.clientSecret = clientSecret;
+            this.methodUrl = this.ComposeUrl(clientID);
         }
 
         /// <summary>
         /// Factory method to create <see cref="HttpServices"/> instance.
         /// </summary>
         /// <param name="apiRoot">The domain of your iSAMS instance e.g. "https://your-school.isams.cloud". Use the helper method <see cref="ValidateApiRoot(string)"/> to check format.</param>
+        /// <param name="clientID">The iSAMS Batch API Client ID.</param>
+        /// <param name="clientSecret">The iSAMS Batch API Secret.</param>
         /// <param name="maxRetry">The number of times to retry a request which fails with a transient error.</param>
         /// <param name="retrySleepDurationProvider">A funtion to determine the period of incremental retries in the case of a retryable failure.</param>
-        /// <param name="client">An optional <see cref="HttpClient"/> instance, it must be configured with a handler to process the OAuth Hedders.  If this is ommited one will be enstantiated.</param>
+        /// <param name="client">An optional <see cref="HttpClient"/> instance, it must be configured with a handler to process the OAuth Headders.  If this is ommited one will be enstantiated.</param>
+        /// <param name="deserialiser">An optional <see cref="Deserialiser"/> instance.  If this is ommited one will be enstantiated.</param>
+        /// <param name="requestSeserialiser">An optional <see cref="RequestSeserialiser"/> instance.  If this is ommited one will be enstantiated.</param>
         /// <returns><see cref="HttpServices"/>.</returns>
         public static async Task<OAuthHttpServices> AsyncCreateServices(
                 string apiRoot,
                 string clientID,
                 string clientSecret,
                 int maxRetry = 5,
-                Func<int, TimeSpan> retrySleepDurationProvider = null,
-                HttpClient client = null,
-                Deserialiser deserialiser = null,
-                RequestSeserialiser requestSeserialiser = null)
+                Func<int, TimeSpan>? retrySleepDurationProvider = null,
+                HttpClient? client = null,
+                Deserialiser? deserialiser = null,
+                RequestSeserialiser? requestSeserialiser = null)
         {
             if (client is null)
             {
@@ -69,7 +73,6 @@ namespace IsamsBatchApiClient.Services
             {
                 requestSeserialiser = RequestSeserialiser.CreateSerialiser();
             }
-
 
             var policy = CreateDefaultPolicy(maxRetry, retrySleepDurationProvider);
 
@@ -87,68 +90,20 @@ namespace IsamsBatchApiClient.Services
             return services;
         }
 
-        private async Task AcquireToken(){
-            var request = new ClientCredentialsTokenRequest
-                    {
-                        Address = _apiRoot + "/auth/connect/token",
-                        ClientId = _clientId,
-                        ClientSecret = _clientSecret,
-                        Scope = "apiv1"
-                    };
-
-            var requestTime = DateTime.Now;
-            // TODO add retry policy?
-            var response = await _client.RequestClientCredentialsTokenAsync(request);
-
-            if (response.IsError)
-            {
-                throw new Exception(response.Error);
-            }
-
-            _accessToken = response.AccessToken;
-            _tokenExpiry = requestTime.AddSeconds(response.ExpiresIn);
-
-            _client.SetBearerToken(response.AccessToken);
-        }
-
-        private async Task RevokeToken()
+        public async Task<Collections.Isams?> MethodRequestAsync(Method method)
         {
-
-            if (this.TokenExpired())
-            {
-                return;
-            }
-
-            var response = await _client.RevokeTokenAsync(
-                new TokenRevocationRequest
-                {
-                                Address = _apiRoot + "/auth/connect/revocation",
-                                ClientId = _clientId,
-                                ClientSecret = _clientSecret,
-
-                                Token = _accessToken
-                });
-
-            if (response.IsError) throw new Exception(response.Error);
+            return await this.MethodRequestAsync(new Filters(method));
         }
 
-        private Boolean TokenExpired() {
-            return _tokenExpiry.Subtract(DateTime.Now) < _gracePeriod;
-        }
-
-        public async Task<Collections.Isams> MethodRequestAsync(Method method)
-        {
-            return await MethodRequestAsync(new Filters(method));
-        }
-
-        public async Task<Collections.Isams> MethodRequestAsync(StreamContent body = null)
+        public async Task<Collections.Isams?> MethodRequestAsync(StreamContent? body = null)
         {
             // Renew if required
-            if (this.TokenExpired()) {
+            if (this.TokenExpired())
+            {
                 await this.AcquireToken();
             }
 
-            var response = await this.PostRequestAsync(_methodUrl, body);
+            var response = await this.PostRequestAsync(this.methodUrl, body);
 #if DEBUG
             StreamReader sr = new (response);
             var s = sr.ReadToEnd();
@@ -157,20 +112,78 @@ namespace IsamsBatchApiClient.Services
 
             // TODO try catch? Should not happen unless fatal error?
             // Maybe should be popped in an error rather than an exception.
-            var isams = _deserialiser.DeserialiseStream(response);
+            var isams = this.Deserialiser.DeserialiseStream(response);
             return isams;
         }
 
-        public async Task<Collections.Isams> MethodRequestAsync(Filters filters)
+        public async Task<Collections.Isams?> MethodRequestAsync(Filters filters)
         {
-            MemoryStream ms = new ();
-            this._requestSeserialiser.SerialiseToStream(ms, filters);
+            MemoryStream ms = new();
+            this.RequestSeserialiser.SerialiseToStream(ms, filters);
             return await this.MethodRequestAsync(new StreamContent(ms));
         }
 
         public ValueTask DisposeAsync()
         {
-            return new ValueTask(RevokeToken());
+            return new ValueTask(this.RevokeToken());
+        }
+
+        private async Task AcquireToken()
+        {
+            var request = new ClientCredentialsTokenRequest
+            {
+                Address = this.ApiRoot + "/auth/connect/token",
+                ClientId = this.clientId,
+                ClientSecret = this.clientSecret,
+                Scope = "apiv1",
+            };
+
+            var requestTime = DateTime.Now;
+
+            // TODO add retry policy?
+            var response = await this.Client.RequestClientCredentialsTokenAsync(request);
+
+            if (response.IsError)
+            {
+                throw new Exception(response.Error);
+            }
+
+            if (response.AccessToken is null)
+            {
+                throw new Exception("AccessToken is null");
+            }
+
+            this.accessToken = response.AccessToken;
+            this.tokenExpiry = requestTime.AddSeconds(response.ExpiresIn);
+
+            this.Client.SetBearerToken(response.AccessToken);
+        }
+
+        private async Task RevokeToken()
+        {
+            if (this.TokenExpired() || this.accessToken is null)
+            {
+                return;
+            }
+
+            var response = await this.Client.RevokeTokenAsync(
+                new TokenRevocationRequest
+                {
+                    Address = this.ApiRoot + "/auth/connect/revocation",
+                    ClientId = this.clientId,
+                    ClientSecret = this.clientSecret,
+                    Token = this.accessToken,
+                });
+
+            if (response.IsError)
+            {
+                throw new Exception(response.Error);
+            }
+        }
+
+        private bool TokenExpired()
+        {
+            return this.tokenExpiry.Subtract(DateTime.Now) < this.gracePeriod;
         }
     }
 }

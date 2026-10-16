@@ -16,13 +16,12 @@ namespace IsamsBatchApiClient.Services
     /// </summary>
     public class HttpServices
     {
-        private static readonly string api = "/api/batch/1.0/";
-        private static readonly string example = @"https://your-school.isams.cloud";
-        private static readonly string baseUrlPattern = @"http(s)?://[\w-]+(.[\w-]+)*.\w+";
-        private static readonly Regex baseUrlRegex = new (baseUrlPattern);
-        private static readonly Func<int, TimeSpan> defaultSleepDurationProvider = times => TimeSpan.FromMilliseconds(100 * times * times);
-
-        private static readonly HashSet<HttpStatusCode> httpStatusCodesWorthRetrying = new ()
+        private static readonly string Api = "/api/batch/1.0/";
+        private static readonly string Example = @"https://your-school.isams.cloud";
+        private static readonly string BaseUrlPattern = @"http(s)?://[\w-]+(.[\w-]+)*.\w+";
+        private static readonly Regex BaseUrlRegex = new(BaseUrlPattern);
+        private static readonly Func<int, TimeSpan> DefaultSleepDurationProvider = times => TimeSpan.FromMilliseconds(100 * times * times);
+        private static readonly HashSet<HttpStatusCode> HttpStatusCodesWorthRetrying = new()
         {
            HttpStatusCode.RequestTimeout, // 408
 
@@ -32,48 +31,57 @@ namespace IsamsBatchApiClient.Services
            HttpStatusCode.GatewayTimeout, // 504
         };
 
-        protected readonly HttpClient _client;
-        protected readonly string _methodRoot;
-        protected readonly string _apiRoot;
+        private readonly string methodRoot;
 
-        protected readonly RequestSeserialiser _requestSeserialiser;
-
-        protected readonly Deserialiser _deserialiser;
-
-        private readonly Polly.Retry.AsyncRetryPolicy<HttpResponseMessage> _policy;
+        private readonly Polly.Retry.AsyncRetryPolicy<HttpResponseMessage> policy;
 
         protected HttpServices(
-            HttpClient client, 
-            string apiRoot, 
+            HttpClient client,
+            string apiRoot,
             Polly.Retry.AsyncRetryPolicy<HttpResponseMessage> retryPolicy,
             Deserialiser deserialiser,
             RequestSeserialiser requestSeserialiser)
         {
-            _client = client ?? throw new ArgumentNullException(nameof(client));
-            _policy = retryPolicy ?? throw new ArgumentNullException(nameof(retryPolicy));
-            _deserialiser = deserialiser ?? throw new ArgumentNullException(nameof(deserialiser));
-            _requestSeserialiser = requestSeserialiser ?? throw new ArgumentNullException(nameof(requestSeserialiser));
+            this.Client = client ?? throw new ArgumentNullException(nameof(client));
+            this.policy = retryPolicy ?? throw new ArgumentNullException(nameof(retryPolicy));
+            this.Deserialiser = deserialiser ?? throw new ArgumentNullException(nameof(deserialiser));
+            this.RequestSeserialiser = requestSeserialiser ?? throw new ArgumentNullException(nameof(requestSeserialiser));
 
-            if (apiRoot is null)
-            {
-                throw new ArgumentNullException(nameof(apiRoot));
-            }
+            ArgumentNullException.ThrowIfNull(apiRoot);
 
-            var match = baseUrlRegex.Match(apiRoot);
+            var match = BaseUrlRegex.Match(apiRoot);
 
             if (!match.Success)
             {
                 throw new ArgumentException(
                     "Pattern should match " +
-                    baseUrlPattern +
+                    BaseUrlPattern +
                     System.Environment.NewLine +
-                    "e.g. " + example +
+                    "e.g. " + Example +
                     System.Environment.NewLine +
                     "Use the helper method ValidateApiRoot to validate your root.");
             }
 
-            _apiRoot = match.Value;
-            _methodRoot = match.Value + api + "xml.ashx";
+            this.ApiRoot = match.Value;
+            this.methodRoot = match.Value + Api + "xml.ashx";
+        }
+
+        protected HttpClient Client { get; }
+
+        protected string ApiRoot { get; }
+
+        protected RequestSeserialiser RequestSeserialiser { get; }
+
+        protected Deserialiser Deserialiser { get; }
+
+        /// <summary>
+        /// Helper to determine if ApiRoot matches required pattern.
+        /// </summary>
+        /// <param name="apiRoot">The ApiRoot you intend to validate.</param>
+        /// <returns><c>bool</c> value to indicate if the provided string is valid.</returns>
+        public static bool ValidateApiRoot(string apiRoot)
+        {
+            return BaseUrlRegex.IsMatch(apiRoot);
         }
 
         /// <summary>
@@ -83,25 +91,30 @@ namespace IsamsBatchApiClient.Services
         /// <returns>The Api root appended by the key. e.g. "https://your-school.isams.cloud/api/batch/1.0/xml.ashx?apiKey=A25F7D3B-5CF5-4DAC-A33B-3305562261C2".</returns>
         public string ComposeUrl(string key)
         {
-            return _methodRoot + "?apiKey=" + key;
+            return this.methodRoot + "?apiKey=" + key;
         }
 
-
-        /// <summary>
-        /// Helper to determine if ApiRoot matches required pattern.
-        /// </summary>
-        /// <param name="apiRoot">The ApiRoot you intend to validate.</param>
-        /// <returns><c>bool</c> value to indicate if the provided string is valid.</returns>
-        public static bool ValidateApiRoot(string apiRoot)
+        protected static Polly.Retry.AsyncRetryPolicy<HttpResponseMessage> CreateDefaultPolicy(
+            int maxRetry = 5,
+            Func<int, TimeSpan>? retrySleepDurationProvider = null)
         {
-            return baseUrlRegex.IsMatch(apiRoot);
+            if (retrySleepDurationProvider is null)
+            {
+                retrySleepDurationProvider = DefaultSleepDurationProvider;
+            }
+
+            return Policy
+                    .Handle<HttpRequestException>()
+                    .Or<RecoverableException>()
+                    .OrResult<HttpResponseMessage>(r => HttpStatusCodesWorthRetrying.Contains(r.StatusCode))
+                    .WaitAndRetryAsync(maxRetry, retrySleepDurationProvider);
         }
 
-        protected async Task<Stream> PostRequestAsync(string url, StreamContent body = null)
+        protected async Task<Stream> PostRequestAsync(string url, StreamContent? body = null)
         {
-            var message = await _policy.ExecuteAsync(async () =>
+            var message = await this.policy.ExecuteAsync(async () =>
                 {
-                    var resp = await _client.PostAsync(url, body);
+                    var resp = await this.Client.PostAsync(url, body);
                     if (
                         resp.StatusCode == HttpStatusCode.InternalServerError || // Lock related Errors
                         resp.StatusCode == HttpStatusCode.Forbidden || // MethodsNotAllocatedToKeyException
@@ -126,24 +139,7 @@ namespace IsamsBatchApiClient.Services
 
         protected async Task<Stream> PostRequestAsync(string url, Stream body)
         {
-            return await PostRequestAsync(url, new StreamContent(body));
+            return await this.PostRequestAsync(url, new StreamContent(body));
         }
-
-        protected static Polly.Retry.AsyncRetryPolicy<HttpResponseMessage> CreateDefaultPolicy(
-            int maxRetry = 5,
-            Func<int, TimeSpan> retrySleepDurationProvider = null)
-        {
-            if (retrySleepDurationProvider is null)
-            {
-                retrySleepDurationProvider = defaultSleepDurationProvider;
-            }
-
-            return Policy
-                    .Handle<HttpRequestException>()
-                    .Or<RecoverableException>()
-                    .OrResult<HttpResponseMessage>(r => httpStatusCodesWorthRetrying.Contains(r.StatusCode))
-                    .WaitAndRetryAsync(maxRetry, retrySleepDurationProvider);
-        }
-
     }
 }

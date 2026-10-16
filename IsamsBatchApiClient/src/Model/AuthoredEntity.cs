@@ -1,7 +1,7 @@
 ﻿public abstract class AuthoredEntity : DatedEntity
 {
     /// <summary>
-    /// The user code of the last user to update or create this record.
+    /// Gets or sets the user code of the last user to update or create this record.
     /// </summary>
-    public string Author { get; set; }
+    public required string Author { get; set; }
 }

@@ -8,25 +8,25 @@ namespace IsamsBatchApiClient.Model.PupilManager
     public class Sibling : AuthoredEntityWithAuthorID
     {
         /// <summary>
-        /// The auto-generated Id of the sibling.
+        /// Gets or sets the auto-generated Id of the sibling.
         /// </summary>
         [XmlAttribute]
-        public int PupilId { get; set; }
+        public required int PupilId { get; set; }
 
         /// <summary>
-        /// The auto-generated GUID of the person.
+        /// Gets or sets the auto-generated GUID of the person.
         /// </summary>
         [XmlAttribute]
-        public string PersonGuid { get; set; }
+        public required string PersonGuid { get; set; }
 
         /// <summary>
-        /// The status of this student at the school, such as Current, Former, etc.
+        /// Gets or sets the status of this student at the school, such as Current, Former, etc.
         /// </summary>
-        public string Status { get; set; }
+        public required string Status { get; set; }
 
         /// <summary>
-        /// A collection of student siblings associated with a student.
+        /// Gets or sets a collection of student siblings associated with a student.
         /// </summary>
-        public string SchoolId { get; set; }
+        public required string SchoolId { get; set; }
     }
 }

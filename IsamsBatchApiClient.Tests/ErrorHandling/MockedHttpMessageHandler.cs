@@ -7,28 +7,28 @@ namespace IsamsBatchApiClient.Tests
 {
     public class MockedHttpMessageHandler : HttpMessageHandler
     {
-        private readonly Func<Task<HttpResponseMessage>> _responseFactory;
-        private readonly HttpResponseMessage _httpResponseMessage;
+        private readonly Func<Task<HttpResponseMessage>> responseFactory;
+        private readonly HttpResponseMessage? httpResponseMessage;
 
         public MockedHttpMessageHandler(HttpResponseMessage httpResponseMessage)
         {
-            _httpResponseMessage = httpResponseMessage;
+            this.httpResponseMessage = httpResponseMessage;
         }
 
         public MockedHttpMessageHandler(Func<Task<HttpResponseMessage>> responseFactory)
         {
-            _responseFactory = responseFactory ?? throw new ArgumentNullException(nameof(responseFactory));
+            this.responseFactory = responseFactory ?? throw new ArgumentNullException(nameof(responseFactory));
         }
 
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        protected override async Task<HttpResponseMessage?> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (_responseFactory != null)
+            if (responseFactory != null)
             {
-                return await _responseFactory.Invoke();
+                return await responseFactory.Invoke();
             }
 
-            return _httpResponseMessage;
+            return this.httpResponseMessage;
         }
 
     }

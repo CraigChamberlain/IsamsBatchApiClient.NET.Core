@@ -11,9 +11,9 @@ namespace IsamsBatchApiClient.Requests
 
         public Filters(Method method)
         {
-            MethodsToRun = new List<Method> { method };
+            this.MethodsToRun = new List<Method> { method };
         }
 
-        public List<Method> MethodsToRun { get; set; }
+        public List<Method>? MethodsToRun { get; set; }
     }
 }

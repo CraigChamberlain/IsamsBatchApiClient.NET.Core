@@ -8,50 +8,50 @@ namespace IsamsBatchApiClient.Model.SchoolManager
     public class Year : AuthoredEntityIdOnly
     {
         /// <summary>
-        /// The auto-generated Id of the associated staff member who is tutor of this year.
+        /// Gets or sets the auto-generated Id of the associated staff member who is tutor of this year.
         /// </summary>
         [XmlAttribute]
-        public int TutorId { get; set; }
+        public required int TutorId { get; set; }
 
         /// <summary>
-        /// The auto-generated Id of the associated staff member who is assistant tutor of this year.
+        /// Gets or sets the auto-generated Id of the associated staff member who is assistant tutor of this year.
         /// </summary>
         [XmlAttribute]
-        public int AssistantTutorId { get; set; }
+        public required int AssistantTutorId { get; set; }
 
         /// <summary>
-        /// The static Id of the associated National Curriculum Year.
+        /// Gets or sets the static Id of the associated National Curriculum Year.
         /// </summary>
-        public int NationalCurriculumYear { get; set; }
+        public required int NationalCurriculumYear { get; set; }
 
         /// <summary>
-        /// The user code of the associated staff member who is tutor of this year.
+        /// Gets or sets the user code of the associated staff member who is tutor of this year.
         /// </summary>
-        public string Tutor { get; set; }
+        public required string Tutor { get; set; }
 
         /// <summary>
-        /// The user code of the associated staff member who is assistant tutor of this year.
+        /// Gets or sets the user code of the associated staff member who is assistant tutor of this year.
         /// </summary>
-        public string AssistantTutor { get; set; }
+        public required string AssistantTutor { get; set; }
 
         /// <summary>
-        /// The name of this year.
+        /// Gets or sets the name of this year.
         /// </summary>
-        public string Name { get; set; }
+        public required string Name { get; set; }
 
         /// <summary>
-        /// A short code for this year.
+        /// Gets or sets a short code for this year.
         /// </summary>
-        public string Code { get; set; }
+        public required string Code { get; set; }
 
         /// <summary>
-        /// The email address for this year.
+        /// Gets or sets the email address for this year.
         /// </summary>
-        public string Email { get; set; }
+        public required string Email { get; set; }
 
         /// <summary>
-        /// The website for this year.
+        /// Gets or sets the website for this year.
         /// </summary>
-        public string Website { get; set; }
+        public required string Website { get; set; }
     }
 }

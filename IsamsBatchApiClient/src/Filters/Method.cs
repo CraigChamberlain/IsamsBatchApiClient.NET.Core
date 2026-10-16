@@ -13,6 +13,6 @@ namespace IsamsBatchApiClient.DTO.Filters
         School_GetSchoolTerms,
         School_GetAllYears,
         Pupil_GetAlumni,
-        Pupil_GetApplicants
+        Pupil_GetApplicants,
     }
 }

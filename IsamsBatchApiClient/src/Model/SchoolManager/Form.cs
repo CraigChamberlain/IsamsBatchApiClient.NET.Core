@@ -5,81 +5,83 @@ namespace IsamsBatchApiClient.Model.SchoolManager
     public class Form
     {
         /// <summary>
-        /// The auto-generated Id of the last user to update or create this record.
+        /// Gets or sets the auto-generated Id of the last user to update or create this record.
         /// </summary>
         [XmlAttribute]
-        public int AuthorId { get; set; }
+        public required int AuthorId { get; set; }
 
         /// <summary>
-        /// The name of this form.
+        /// Gets or sets the name of this form.
         /// </summary>
         [XmlAttribute]
-        public string Id { get; set; }
+        public required string Id { get; set; }
 
         /// <summary>
-        /// The auto-generated Id of the associated staff member who is tutor of this form.
+        /// Gets or sets the auto-generated Id of the associated staff member who is tutor of this form.
         /// </summary>
         [XmlAttribute]
-        public int TutorId { get; set; }
+        public required int TutorId { get; set; }
 
         /// <summary>
-        /// The auto-generated Id of the associated staff member who is assistant tutor of this form.
+        /// Gets or sets the auto-generated Id of the associated staff member who is assistant tutor of this form.
         /// </summary>
         // TODO check this ever works
         [XmlAttribute]
-        public int AssistantTutorId { get; set; }
+        public required int AssistantTutorId { get; set; }
+
+        // TODO check docs updated?
 
         /// <summary>
-        /// Undocumented: The auto-generated Id of the associated staff member who is the 2nd assistant tutor of this form.
+        /// Gets or sets the Undocumented: The auto-generated Id of the associated staff member who is the 2nd assistant tutor of this form.
         /// </summary>
         [XmlAttribute]
-        public int SecondAssistantTutorId { get; set; }
+        public required int SecondAssistantTutorId { get; set; }
 
         /// <summary>
-        /// The static Id of the associated National Curriculum Year.
+        /// Gets or sets the static Id of the associated National Curriculum Year.
         /// </summary>
         [XmlAttribute]
-        public int YearId { get; set; }
+        public required int YearId { get; set; }
 
         /// <summary>
-        /// The auto-generated Id of the associated room.
+        /// Gets or sets the auto-generated Id of the associated room.
         /// </summary>
         // TODO Has Legacy Node too.
         [XmlAttribute]
-        public int RoomId { get; set; }
+        public required int RoomId { get; set; }
 
         /// <summary>
-        /// The name of this form.
+        /// Gets or sets the name of this form.
         /// </summary>
         [XmlElement(ElementName = "Form")]
-        public string Name { get; set; }
+        public required string Name { get; set; }
 
         /// <summary>
-        /// The user code of the associated staff member who is tutor of this form.
+        /// Gets or sets the user code of the associated staff member who is tutor of this form.
         /// </summary>
         [System.Obsolete("Use TutorId")]
-        public string Tutor { get; set; }
+        public required string Tutor { get; set; }
 
         /// <summary>
-        /// The user code of the associated staff member who is assistant tutor of this form.
+        /// Gets or sets the user code of the associated staff member who is assistant tutor of this form.
         /// </summary>
         // [System.Obsolete("Use TutorId")]
         // public string AssistantFormTutor { get; set; }
 
         /// <summary>
-        /// The user code of the associated staff member who is second assistant tutor of this form.
+        /// Gets or sets the user code of the associated staff member who is second assistant tutor of this form.
         /// </summary>
         // [System.Obsolete("Use SecondAssistantTutorId")]
         //        public string SecondAssistantFormTutor { get; set; }
 
         /// <summary>
-        /// The static Id of the associated National Curriculum Year.
+        /// Gets or sets the static Id of the associated National Curriculum Year.
         /// </summary>
         // [System.Obsolete("Use YearId")]
         // public int NationalCurriculumYear { get; set; }
 
         /// <summary>
-        /// The user code of the last user to update or create this record.
+        /// Gets or sets the user code of the last user to update or create this record.
         /// </summary>
         // [System.Obsolete("Use related Author Object via AuthorId")]
         // public string Author { get; set; }
@@ -87,17 +89,17 @@ namespace IsamsBatchApiClient.Model.SchoolManager
         // Todo update docs and delete commented code
 
         /// <summary>
-        /// The email address of this form.
+        /// Gets or sets the email address of this form.
         /// </summary>
-        public string EmailAddress { get; set; }
+        public required string EmailAddress { get; set; }
 
         /// <summary>
-        /// The website for this form.
+        /// Gets or sets the website for this form.
         /// </summary>
-        public string Website { get; set; }
+        public required string Website { get; set; }
 
         /// <summary>
-        /// The date and time that the record was last updated by the author.
+        /// Gets or sets the date and time that the record was last updated by the author.
         /// </summary>
         public System.DateTime LastUpdated { get; set; }
     }

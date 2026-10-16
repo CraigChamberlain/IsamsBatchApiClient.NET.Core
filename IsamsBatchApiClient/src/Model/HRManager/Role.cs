@@ -6,8 +6,8 @@ namespace IsamsBatchApiClient.Model.HRManager
     public class Role : Entity
     {
         /// <summary>
-        /// The name of this school role.
+        /// Gets or sets the name of this school role.
         /// </summary>
-        public string Name { get; set; }
+        public required string Name { get; set; }
     }
 }
