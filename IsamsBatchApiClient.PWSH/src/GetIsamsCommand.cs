@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Management.Automation;
-using IsamsBatchApiClient.Services;
 using IsamsBatchApiClient.DTO.Filters;
 
 namespace IsamsBatchApiClient.PWSH.Commands

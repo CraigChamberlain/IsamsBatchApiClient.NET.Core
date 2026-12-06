@@ -7,7 +7,7 @@ namespace IsamsBatchApiClient.Tests
 {
     public class MockedHttpMessageHandler : HttpMessageHandler
     {
-        private readonly Func<Task<HttpResponseMessage>> responseFactory;
+        private readonly Func<Task<HttpResponseMessage>>? responseFactory;
         private readonly HttpResponseMessage? httpResponseMessage;
 
         public MockedHttpMessageHandler(HttpResponseMessage httpResponseMessage)
