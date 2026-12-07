@@ -1,5 +1,4 @@
 using Xunit;
-using IsamsBatchApiClient.Core.Services;
 using IsamsBatchApiClient.Core.Tests.Modules;
 
 namespace IsamsBatchApiClient.Core.Tests.HumanResources
