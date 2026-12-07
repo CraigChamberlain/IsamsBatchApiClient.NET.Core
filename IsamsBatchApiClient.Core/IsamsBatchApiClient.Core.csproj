@@ -7,14 +7,22 @@
 	  <TargetName>IsamsBatchApiClient.Core</TargetName>
 	  <Nullable>enable</Nullable>
 	  <PackageId>$(AssemblyName)</PackageId>
+    <RepositoryUrl>https://github.com/CraigChamberlain/IsamsBatchApiClient.NET.Core</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="README.md" />
     <None Remove="stylecop.json" />
   </ItemGroup>
 
   <ItemGroup>
     <AdditionalFiles Include="stylecop.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
