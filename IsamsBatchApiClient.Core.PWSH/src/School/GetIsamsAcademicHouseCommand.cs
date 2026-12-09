@@ -11,7 +11,7 @@ namespace IsamsBatchApiClient.Core.PWSH.Commands
         protected override Method Method => Method.School_GetAcademicHouses;
         protected override void ProcessRecord()
         {   
-            WriteObject(_isams.SchoolManager.AcademicHouses, true);
+            WriteObject(Isams.SchoolManager.AcademicHouses, true);
             base.ProcessRecord();
         }
     }

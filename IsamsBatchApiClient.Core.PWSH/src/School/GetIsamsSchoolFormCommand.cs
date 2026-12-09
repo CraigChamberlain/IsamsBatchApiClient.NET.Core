@@ -11,7 +11,7 @@ namespace IsamsBatchApiClient.Core.PWSH.Commands
         protected override Method Method => Method.School_GetSchoolForms;
         protected override void ProcessRecord()
         {   
-            WriteObject(_isams.SchoolManager.Forms, true);
+            WriteObject(Isams.SchoolManager.Forms, true);
             base.ProcessRecord();
         }
     }

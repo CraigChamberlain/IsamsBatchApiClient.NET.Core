@@ -9,10 +9,10 @@
 @{
 
 # Script module or binary module file associated with this manifest.
-RootModule = 'IsamsBatchApiClient.PWSH.dll'
+RootModule = 'IsamsBatchApiClient.Core.PWSH.dll'
 
 # Version number of this module.
-ModuleVersion = '0.0.6'
+ModuleVersion = '0.0.5'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
@@ -76,8 +76,6 @@ FunctionsToExport = @()
 CmdletsToExport = @(
         "Get-IsamsCurrentStaff",
         "Get-IsamsCurrentPupil",
-        "Get-IsamsAlumni",
-        "Get-IsamsApplicant",
         "Get-IsamsSibling",
         "Get-IsamsAcademicHouse",
         "Get-IsamsBoardingHouse",

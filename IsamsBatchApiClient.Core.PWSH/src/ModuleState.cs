@@ -1,19 +1,16 @@
 using IsamsBatchApiClient.Core.Services;
+using System.Management.Automation;
 
 namespace IsamsBatchApiClient.Core.PWSH { 
     public class ModuleState {
-            public ConnectionModel ConnectionModel { get; }
 
             public OAuthHttpServices OAuthHttpServices { get; }
 
             public ModuleState(
-                ConnectionModel connectionModel,
-                OAuthHttpServices oAuthDataService = null
+                OAuthHttpServices oAuthDataService
             )
             {
-                ConnectionModel = connectionModel;
                 OAuthHttpServices = oAuthDataService;
-
             }
     }
 }

@@ -7,7 +7,7 @@ namespace IsamsBatchApiClient.Core.PWSH.Commands
     {
         protected override void BeginProcessing()
         {
-            var state = (ModuleState)SessionState.PSVariable.GetValue(Constants.stateVariable);
+            var state = Util.GetModuleState<ModuleState>(SessionState);
 
             if(state.OAuthHttpServices is not null){
                 state.OAuthHttpServices.DisposeAsync().AsTask().Wait();

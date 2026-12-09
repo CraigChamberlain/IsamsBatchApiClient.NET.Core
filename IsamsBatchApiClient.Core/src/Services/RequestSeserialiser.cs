@@ -8,18 +8,23 @@ namespace IsamsBatchApiClient.Core.Services
     {
         private readonly XmlSerializer serialiser;
 
-        private RequestSeserialiser(XmlSerializer serialiser)
+        protected RequestSeserialiser(XmlSerializer serialiser)
         {
             this.serialiser = serialiser;
         }
 
         public static RequestSeserialiser CreateSerialiser()
         {
-            var serializer = new XmlSerializer(typeof(Filters));
+            return CreateSerialiser<Filters>();
+        }
+
+        public static RequestSeserialiser CreateSerialiser<T>()
+        {
+            var serializer = new XmlSerializer(typeof(T));
             return new RequestSeserialiser(serializer);
         }
 
-        public void SerialiseToStream(Stream stream, Filters filters)
+        public void SerialiseToStream<U>(Stream stream, U filters)
         {
             this.serialiser.Serialize(stream, filters);
             stream.Position = 0;
@@ -28,6 +33,11 @@ namespace IsamsBatchApiClient.Core.Services
             var s = sr.ReadToEnd();
             stream.Position = 0;
 #endif
+        }
+
+        public void SerialiseToStream(Stream stream, Filters filters)
+        {
+            this.SerialiseToStream<Filters>(stream, filters);
         }
     }
 }

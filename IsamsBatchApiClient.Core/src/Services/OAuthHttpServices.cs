@@ -3,6 +3,7 @@ using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Duende.IdentityModel.Client;
+using IsamsBatchApiClient.Core.Collections;
 using IsamsBatchApiClient.Core.DTO.Filters;
 using IsamsBatchApiClient.Core.Requests;
 
@@ -22,7 +23,7 @@ namespace IsamsBatchApiClient.Core.Services
         private string methodUrl;
         private DateTime tokenExpiry;
 
-        private OAuthHttpServices(
+        protected OAuthHttpServices(
             HttpClient client,
             string apiRoot,
             string clientID,
@@ -90,12 +91,12 @@ namespace IsamsBatchApiClient.Core.Services
             return services;
         }
 
-        public async Task<Collections.Isams?> MethodRequestAsync(Method method)
+        public async Task<Isams?> MethodRequestAsync(Method method)
         {
             return await this.MethodRequestAsync(new Filters(method));
         }
 
-        public async Task<Collections.Isams?> MethodRequestAsync(StreamContent? body = null)
+        public async Task<T> MethodRequestAsync<T>(StreamContent? body = null)
         {
             // Renew if required
             if (this.TokenExpired())
@@ -112,15 +113,25 @@ namespace IsamsBatchApiClient.Core.Services
 
             // TODO try catch? Should not happen unless fatal error?
             // Maybe should be popped in an error rather than an exception.
-            var isams = this.Deserialiser.DeserialiseStream(response);
+            var isams = this.Deserialiser.DeserialiseStream<T>(response);
             return isams;
         }
 
-        public async Task<Collections.Isams?> MethodRequestAsync(Filters filters)
+        public async Task<Isams?> MethodRequestAsync(StreamContent? body = null)
+        {
+            return await MethodRequestAsync<Isams>(body);
+        }
+
+        public async Task<T> MethodRequestAsync<T,U>(U filters)
         {
             MemoryStream ms = new();
-            this.RequestSeserialiser.SerialiseToStream(ms, filters);
-            return await this.MethodRequestAsync(new StreamContent(ms));
+            this.RequestSeserialiser.SerialiseToStream<U>(ms, filters);
+            return await this.MethodRequestAsync<T>(new StreamContent(ms));
+        }
+
+        public async Task<Isams?> MethodRequestAsync(Filters filters)
+        {
+            return await MethodRequestAsync<Isams, Filters>(filters);
         }
 
         public ValueTask DisposeAsync()
@@ -128,7 +139,7 @@ namespace IsamsBatchApiClient.Core.Services
             return new ValueTask(this.RevokeToken());
         }
 
-        private async Task AcquireToken()
+        protected async Task AcquireToken()
         {
             var request = new ClientCredentialsTokenRequest
             {

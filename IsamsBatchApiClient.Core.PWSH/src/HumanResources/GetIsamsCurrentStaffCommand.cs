@@ -11,7 +11,7 @@ namespace IsamsBatchApiClient.Core.PWSH.Commands
         protected override Method Method => Method.HumanResources_GetCurrentStaff;
         protected override void ProcessRecord()
         {   
-            WriteObject(_isams.HRManager.CurrentStaff, true);
+            WriteObject(Isams.HRManager.CurrentStaff, true);
             base.ProcessRecord();
         }
     }

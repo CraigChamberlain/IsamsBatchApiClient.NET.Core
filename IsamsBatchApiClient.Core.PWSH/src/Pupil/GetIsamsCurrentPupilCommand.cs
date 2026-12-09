@@ -11,7 +11,7 @@ namespace IsamsBatchApiClient.Core.PWSH.Commands
         protected override Method Method => Method.Pupil_GetCurrentPupils;
         protected override void ProcessRecord()
         {   
-            WriteObject(_isams.PupilManager.CurrentPupils, true);
+            WriteObject(Isams.PupilManager.CurrentPupils, true);
             base.ProcessRecord();
         }
     }

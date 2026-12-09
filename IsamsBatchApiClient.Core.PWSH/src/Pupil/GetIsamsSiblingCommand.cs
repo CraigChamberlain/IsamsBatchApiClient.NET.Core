@@ -11,7 +11,7 @@ namespace IsamsBatchApiClient.Core.PWSH.Commands
         protected override Method Method => Method.Pupil_GetSiblings;
         protected override void ProcessRecord()
         {   
-            WriteObject(_isams.PupilManager.Siblings, true);
+            WriteObject(Isams.PupilManager.Siblings, true);
             base.ProcessRecord();
         }
     }

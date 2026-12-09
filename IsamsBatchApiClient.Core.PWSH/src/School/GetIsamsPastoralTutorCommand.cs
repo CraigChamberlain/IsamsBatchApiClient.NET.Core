@@ -11,7 +11,7 @@ namespace IsamsBatchApiClient.Core.PWSH.Commands
         protected override Method Method => Method.School_GetPastoralTutors;
         protected override void ProcessRecord()
         {   
-            WriteObject(_isams.SchoolManager.PastoralTutors, true);
+            WriteObject(Isams.SchoolManager.PastoralTutors, true);
             base.ProcessRecord();
         }
     }
